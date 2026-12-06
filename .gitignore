@@ -1,0 +1,11 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Sony belgeleri depoya girmez (telif hakkı Sony'ye ait)
+CameraRemoteCommand*/
+CameraRemoteCommand*.zip
+*.pdf
