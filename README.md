@@ -22,6 +22,9 @@
 - **Otomatik bulma** — Kamera telefonun erişim noktasına bağlandığında uygulama onu kendisi bulur. IP yazmak yok.
 - **Çoklu görünüm** — Tüm kameralar yan yana, aynı anda. Dokun, sahneye al.
 - **Uzaktan kayıt** — Her kamerayı ayrı ayrı ya da **Tümü REC** ile hepsini birden başlat/durdur.
+- **Galeriye kayıt (MP4)** — İstediğin kameranın görüntüsünü telefona kaydet: A kamerasını, B kamerasını ayrı ayrı. Kayıt bitince doğrudan Fotoğraflar'a düşer.
+- **Uygulama ekranı kaydı** — Tüm reji ekranını, iOS ekran kaydını açmadan uygulamanın içinden MP4 olarak galeriye kaydet.
+- **Kamera ekle / kaldır** — Kameraya basılı tut ya da + menüsündeki listeden kaldır.
 - **Scope'lar** — Waveform, RGB parade, vektörskop ve histogram; iki pane yan yana, DaVinci tarzı.
 - **False color & clipping** — Patlayan ve ezilen bölgeleri görüntünün üstünde gör.
 - **Görüntü kalitesi yüzdeleri** — Patlama %, ezilme %, gürültü % (Temiz / Hafif kirli / Kirli) ve ortalama IRE; ışık az mı, denoise gerekecek mi, anında öneri.
@@ -54,7 +57,7 @@ Teknik notlar: [docs/PROTOCOL.md](docs/PROTOCOL.md)
 
 ## Yol haritası
 
-- [ ] Seçili kameradan telefona kayıt ve galeriye kaydetme
+- [x] Seçili kameradan telefona kayıt ve galeriye kaydetme (v1.0)
 - [ ] CapCut'a tek dokunuşla aktarma
 - [ ] Erişim kimlik doğrulaması açık kameralar (SSH)
 - [ ] iPad / Mac düzeni
