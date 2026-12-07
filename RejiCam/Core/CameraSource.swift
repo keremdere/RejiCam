@@ -35,7 +35,9 @@ class CameraSource: ObservableObject, Identifiable {
     let id = UUID()
     @Published var name: String
     @Published var state: ConnectionState = .disconnected
-    @Published var frame: UIImage?
+    @Published var frame: UIImage? {
+        didSet { if isClipRecording, let cg = frame?.cgImage { clipWriter.append(cg) } }
+    }
     @Published var props: [UInt16: PropState] = [:]
     @Published var slots: [CardSlot] = [
         CardSlot(present: false, canFormat: false),
@@ -47,6 +49,38 @@ class CameraSource: ObservableObject, Identifiable {
     @Published var recordStart: Date?
 
     var isRecording: Bool { value(P.recState) == 1 }
+
+    // MARK: Galeriye kayıt (canlı görüntüden MP4)
+
+    /// Bu kameranın canlı görüntüsü telefona kaydediliyor mu
+    @Published private(set) var isClipRecording = false
+    @Published private(set) var clipStart: Date?
+    /// Galeriye kayıtla ilgili kısa bildirim
+    @Published var clipMessage: String?
+    private let clipWriter = FrameClipWriter()
+
+    /// Canlı görüntüyü telefona kaydetmeyi başlatır / bitirip galeriye ekler
+    func toggleClipRecording() async {
+        if isClipRecording {
+            isClipRecording = false
+            clipStart = nil
+            guard let url = await clipWriter.finish() else {
+                clipMessage = "Kayıt boş kaldı: görüntü gelmiyordu"
+                return
+            }
+            do {
+                try await GallerySaver.saveVideo(url)
+                clipMessage = "\(name) görüntüsü galeriye kaydedildi"
+            } catch {
+                clipMessage = error.localizedDescription
+            }
+        } else {
+            guard frame != nil else { clipMessage = "Görüntü yok, önce kamerayı bağla"; return }
+            clipWriter.start(prefix: "RejiCam-\(name)")
+            isClipRecording = true
+            clipStart = Date()
+        }
+    }
 
     /// Film kaydını başlatır / durdurur
     func toggleRecording() async {}

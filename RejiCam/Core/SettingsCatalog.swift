@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 // MARK: - Bir ayarın kameradaki durumu
 
@@ -92,6 +92,32 @@ enum ControlTab: String, CaseIterable, Identifiable {
         case .monitor: return "Monitör"
         case .card: return "Kart"
         case .system: return "Sistem"
+        }
+    }
+    var icon: String {
+        switch self {
+        case .exposure: return "camera.aperture"
+        case .focus: return "scope"
+        case .whiteBalance: return "thermometer.sun"
+        case .color: return "paintpalette"
+        case .recording: return "record.circle"
+        case .audio: return "waveform"
+        case .monitor: return "rectangle.on.rectangle"
+        case .card: return "sdcard"
+        case .system: return "gearshape"
+        }
+    }
+    var tint: Color {
+        switch self {
+        case .exposure: return Theme.amber
+        case .focus: return Theme.green
+        case .whiteBalance: return Theme.blue
+        case .color: return Theme.pink
+        case .recording: return Theme.red
+        case .audio: return Theme.teal
+        case .monitor: return Theme.violet
+        case .card: return Theme.orange
+        case .system: return Theme.label
         }
     }
 }
